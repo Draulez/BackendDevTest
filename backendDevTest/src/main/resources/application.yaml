@@ -1,0 +1,9 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: backendDevTest
+
+external-product:
+  base-url: ${URL:http://localhost:3001}
