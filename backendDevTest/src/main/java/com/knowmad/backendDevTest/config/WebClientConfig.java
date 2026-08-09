@@ -1,15 +1,19 @@
 package com.knowmad.backendDevTest.config;
 
+import com.knowmad.backendDevTest.generated.client.invoker.ApiClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.reactive.function.client.WebClient;
+import com.knowmad.backendDevTest.generated.client.api.DefaultApi;
 
+// Aquí hacemos la generación del cliente mediante la funcionalidad de inyección de dependencias de Spring con bean
+// para crear el cliente mediante la URL de la API externa
 @Configuration
 public class WebClientConfig
 {
     @Bean
-    WebClient externalProductsWebClient(WebClient.Builder builder, ExternalProductsConfig properties)
+    DefaultApi externalProductsApi(ExternalProductsConfig properties)
     {
-        return builder.baseUrl(properties.baseUrl().toString()).build();
+        ApiClient apiClient = new ApiClient().setBasePath(properties.baseUrl().toString());
+        return new DefaultApi(apiClient);
     }
 }
